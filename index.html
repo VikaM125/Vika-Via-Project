@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/tooplate-vertex.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            margin-top: -50px;
+            z-index: 1;
+        }
+        
+        .slider {
+            height: 100%;
+            position: relative;
+        }
+        
+        .slider .list .item {
+            position: absolute;
+            inset: 0 0 0 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: .5s;
+        }
+        
+        .slider .list .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider .list .item::after {
+            content: '';
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            background: linear-gradient(to top, #000000cc 0%, transparent 100%);
+        }
+        
+        .slider .list .item .content {
+            position: absolute;
+            left: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            max-width: 80%;
+            z-index: 1;
+            color: #fff;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .slider .list .item .content .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .slider .list .item .content h2 {
+            font-size: 48px;
+            margin: 0 0 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .slider .list .item .content .description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .slider .list .item .content .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #e997c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .slider .list .item .content .btn:hover {
+            background: #e997c7;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .slider .list .item.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        
+        @keyframes showContent {
+            to {
+                transform: translateY(0);
+                filter: blur(0);
+                opacity: 1;
+            }
+        }
+        
+        .slider .list .item.active .subtitle,
+        .slider .list .item.active h2,
+        .slider .list .item.active .description,
+        .slider .list .item.active .btn {
+            transform: translateY(30px);
+            filter: blur(20px);
+            opacity: 0;
+            animation: showContent .5s .7s ease-in-out 1 forwards;
+        }
+        
+        .slider .list .item.active h2 {
+            animation-delay: 1s;
+        }
+        
+        .slider .list .item.active .description {
+            animation-delay: 1.2s;
+        }
+        
+        .slider .list .item.active .btn {
+            animation-delay: 1.5s;
+        }
+        
+        .arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 50px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .arrows button {
+            background-color: rgba(255,255,255,0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            color: #fff;
+            transition: .5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+        
+        .arrows button:hover {
+            background-color: rgba(255,255,255,0.4);
+        }
+        
+        .thumbnail {
+            position: absolute;
+            bottom: 50px;
+            z-index: 11;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            height: 150px;
+            padding: 0 50px;
+            box-sizing: border-box;
+            overflow: auto;
+            justify-content: center;
+        }
+        
+        .thumbnail::-webkit-scrollbar {
+            width: 0;
+        }
+        
+        .thumbnail .item {
+            width: 200px;
+            height: 120px;
+            filter: brightness(0.6);
+            transition: .5s;
+            flex-shrink: 0;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .thumbnail .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .thumbnail .item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .thumbnail .item.active {
+            filter: brightness(1.2);
+            transform: translateY(-10px);
+        }
+        
+        .thumbnail .item .content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background: linear-gradient(to top, #000000cc, transparent);
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .slider-container {
+                height: 80vh;
+            }
+            
+            .slider .list .item .content {
+                width: 90%;
+                left: 5%;
+                top: 50%;
+                transform: translateY(-50%);
+                text-align: center;
+            }
+            
+            .slider .list .item .content h2 {
+                font-size: 32px;
+            }
+            
+            .slider .list .item .content .description {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+            
+            .arrows {
+                right: 20px;
+            }
+            
+            .arrows button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .thumbnail {
+                height: 100px;
+                padding: 0 20px;
+            }
+            
+            .thumbnail .item {
+                width: 120px;
+                height: 80px;
+            }
+        }
+        
+        body {
+            padding-top: 100px;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #f5f5f7;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+            max-width: none;
+            width: 100%;
+        }
+        
+        .course-cube {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            text-align: center;
+        }
+        
+        .course-cube:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(108, 99, 255, 0.2);
+        }
+        
+        .course-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #E997C7;
+        }
+        
+        .course-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .course-level {
+            background-color: #e997c7;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-form-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            margin: 60px auto;
+            border: 1px solid rgba(108, 99, 255, 0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: #e997c7;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #e997c7;
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+        }
+        
+        .submit-btn {
+            background-color: #e997c7;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #E997C7;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #e997c7;
+        }
+        
+        .form-footer a {
+            color: #e997c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .form-footer a:hover {
+            color: #e997c7;
+            text-decoration: underline;
+        }
+        .footer {
+  background-color: #e997c7;
+  color: white;
+  padding: 4rem 2rem 1.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-brand .logo {
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tagline {
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+.footer-links {
+  flex: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 150px;
+}
+
+.footer-section h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.footer-section h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 30px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-section a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.footer-section a:hover {
+  opacity: 0.8;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+}
+
+.newsletter p {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.newsletter form {
+  display: flex;
+}
+
+.newsletter input {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  width: 70%;
+}
+
+.newsletter button {
+  background: #E997C7;
+  color: white;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.footer-legal span {
+  opacity: 0.6;
+}
+.main-title {
+  text-align: center;
+  font-family: 'Poppins', sans-serif; 
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: white; 
+  margin: 2rem 0;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 1rem;
+}
+
+.main-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #E997C7, #E997C7); 
+  border-radius: 2px;
+}
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+           <div class="nav__data">
+              <a href="#" class="nav__logo">
+                 <i class="ri-planet-line"></i> VIA
+              </a>
+              
+              <div class="nav__toggle" id="nav-toggle">
+                 <i class="ri-menu-line nav__burger"></i>
+                 <i class="ri-close-line nav__close"></i>
+              </div>
+           </div>
+
+           <!--=============== NAV MENU ===============-->
+           <div class="nav__menu" id="nav-menu">
+              <ul class="nav__list">
+                 <li><a href="#" class="nav__link">Գլխավոր</a></li>
+
+                 <li><a href="#apply" class="nav__link"></a></li>
+
+                 <!--=============== DROPDOWN 1 ===============-->
+                 
+                
+                 
+
+                 <!--=============== DROPDOWN 2 ===============-->
+                 <li><a href="#footer" class="nav__link">Կապ մեզ հետ</a></li>
+
+                 <li><a href="login.html" class="nav__link"></a></li>
+              </ul>
+           </div>
+        </nav>
+     </header>
+
+     <!-- Добавленный слайдер -->
+     <div class="slider-container">
+        <div class="slider">
+            <!-- list Items -->
+            <div class="list">
+                <div class="item active">
+                    <img src="image/1.jpg">
+                    <div class="content">
+                        <p class="subtitle">Արհեստ ու սեր</p>
+                        <h2>Ձեռագործ Իրեր</h2>
+                        <p class="description">
+                          Արվեստ, որ ծնվում է ձեռքերի ջերմությունից
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/2.png">
+                    <div class="content">
+                        <p class="subtitle"></p>
+                        <h2>Ստեղծված սիրով</h2>
+                        <p class="description">
+                        Յուրաքանչյուր իր՝ մի պատմություն է 
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/3.png">
+                    <div class="content">
+                        <p class="subtitle">Գեղեցկություն</p>
+                        <h2>Ձեռքի աշխատանք
+                        </h2>
+                        <p class="description">
+                           Որտեղ արհեսան ու սերն են միաահյուսվում
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/4.png">
+                    <div class="content">
+                        <p class="subtitle">Նուրբ</p>
+                        <h2>Հագուստ</h2>
+                        <p class="description">
+                            Ընդգծիր տեսքդ ձեռագործ հագուստով 
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/5.png">
+                    <div class="content">
+                        <p class="subtitle">Փայլ</p>
+                        <h2>Զարդ
+                        </h2>
+                        <p class="description">
+                           Քո օրվա լավագույն գրավականը
+                        </p>
+                    </div>
+                </div>
+            </div>            
+            <!-- button arrows -->
+            <div class="arrows">
+                <button id="prev"><i class="ri-arrow-left-line"></i></button>
+                <button id="next"><i class="ri-arrow-right-line"></i></button>
+            </div>
+            <!-- thumbnail -->
+            <div class="thumbnail">
+                <div class="item active">
+                    <img src="image/1.jpg">
+                    <div class="content">
+                       
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/2.png">
+                    <div class="content">
+                        
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/3.png">
+                    <div class="content">
+                       
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/4.png">
+                    <div class="content">
+                       
+                    </div>
+                </div>
+                <div class="item">
+                    <img src="image/5.png">
+                    <div class="content">
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Остальной контент вашего сайта -->
+    <div id="apply"></div>
+   <div class="containter-main" style="background-image: url(image/6.jpg);">
+    <div class="container">
+        <div class="contact-form-container">
+            <h1 class="form-title">Գրանցում</h1>
+            
+            <form class="contact-form" action="/submit-request" method="POST">
+                <div class="form-group">
+                    <label for="name">Անուն</label>
+                    <input type="text" id="name" name="name" placeholder="" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">Ազգանուն</label>
+                    <input type="text" id="name" name="name" placeholder="" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Էլ․ հասցե</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Բջջային</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+374 91 111 111" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comment">Մեկնաբանություն</label>
+                    <input type="text" id="comment" name="comment" placeholder="Առաջարկ, բողոք, կարծիք">
+                </div>
+                
+                <button type="submit" class="submit-btn">Առաջ</button>
+            </form>
+            
+           
+        </div>
+            <h1 style="background-color: #e997c7" class="main-title">Մեր տեսականին</h1>
+            <div class="courses-container" id="coursesContainer">
+                <!-- Template 1: Beginner Spanish -->
+                <div class="course-cube" data-level="beginner">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Զարդեր</div>
+                </div>
+                
+                <!-- Template 2: Conversational Spanish -->
+                <div class="course-cube" data-level="intermediate">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Տան դեկորներ</div>
+                  
+                </div>
+              
+                <!-- Template 3: Business Spanish -->
+                <div class="course-cube" data-level="advanced">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Հուշանվերներ</div>
+                </div>
+              
+                <!-- Template 4: Travel Spanish -->
+                <div class="course-cube" data-level="beginner">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Խաղալիքներ</div>
+                </div>
+                
+                <!-- Template 5: Grammar Intensive -->
+                <div class="course-cube" data-level="intermediate">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Հագուստ</div>
+
+                </div>
+              
+                <!-- Template 6: DELE Exam Prep -->
+                <div class="course-cube" data-level="advanced">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Սպասք</div>
+                </div>
+              
+                <!-- Template 7: Kids Spanish -->
+                <div class="course-cube" data-level="beginner">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Պայուսակներ</div>
+
+                </div>
+              
+                <!-- Template 8: Literature -->
+                <div class="course-cube" data-level="advanced">
+                  <div class="course-icon">VIA</div>
+                  <div class="course-title">Կախազարդեր</div>
+                </div>
+              </div>
+              <h1 class="main-title"></h1>
+    </div>
+ </div>
+    <!--=============== MAIN JS ===============-->
+
+    
+    <div id="footer"></div>
+    <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a href="/" class="logo">Ձեռագործ Իրեր</a>
+             
+            </div>
+            <div class="footer-links">
+              <div class="footer-section">
+                <h4>Արագ կապ</h4>
+                <ul>
+                  <li><a href="#">Գլխավոր</a></li>
+                  <li><a href="#">Մեր մասին</a></li>
+                  <li><p>+374 91 111 111</p></li>
+                </ul>
+              </div>
+              <div class="footer-section">
+              </div>
+              <div class="footer-section">
+                <h4>Կապ</h4>
+                <ul class="social-links">
+                  <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                  <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                  <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                  <li><a href="https://github.com/karenbannahyan" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                </ul>
+                <div class="newsletter">
+                  <p>Բաժանորդագրվեք</p>
+                  <form>
+                    <input type="email" placeholder="Էլ․ հասցե">
+                    <button type="submit">→</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2025 VIA All rights reserved.</p>
+            <div class="footer-legal">
+              <a href="">Privacy</a>
+              <span>•</span>
+              <a href="">Terms</a>
+              <span>•</span>
+              <a href="">Cookies</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        let items = document.querySelectorAll('.slider .list .item');
+        let next = document.getElementById('next');
+        let prev = document.getElementById('prev');
+        let thumbnails = document.querySelectorAll('.thumbnail .item');
+    
+        let countItem = items.length;
+        let itemActive = 0;
+        
+        next.onclick = function(){
+            itemActive = itemActive + 1;
+            if(itemActive >= countItem){
+                itemActive = 0;
+            }
+            showSlider();
+        }
+        
+        prev.onclick = function(){
+            itemActive = itemActive - 1;
+            if(itemActive < 0){
+                itemActive = countItem - 1;
+            }
+            showSlider();
+        }
+        
+        let refreshInterval = setInterval(() => {
+            next.click();
+        }, 5000)
+        
+        function showSlider(){
+            let itemActiveOld = document.querySelector('.slider .list .item.active');
+            let thumbnailActiveOld = document.querySelector('.thumbnail .item.active');
+            itemActiveOld.classList.remove('active');
+            thumbnailActiveOld.classList.remove('active');
+    
+            items[itemActive].classList.add('active');
+            thumbnails[itemActive].classList.add('active');
+            setPositionThumbnail();
+    
+            clearInterval(refreshInterval);
+            refreshInterval = setInterval(() => {
+                next.click();
+            }, 5000)
+        }
+        
+        function setPositionThumbnail() {
+            let thumbnailActive = document.querySelector('.thumbnail .item.active');
+            let thumbnailsContainer = document.querySelector('.thumbnail');
+            let rect = thumbnailActive.getBoundingClientRect();
+            let containerRect = thumbnailsContainer.getBoundingClientRect();
+            
+            if (rect.left < containerRect.left || rect.right > containerRect.right) {
+                thumbnailsContainer.scroll({
+                    left: thumbnailActive.offsetLeft - (thumbnailsContainer.offsetWidth - thumbnailActive.offsetWidth) / 2,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    
+        thumbnails.forEach((thumbnail, index) => {
+            thumbnail.addEventListener('click', () => {
+                itemActive = index;
+                showSlider();
+            })
+        })
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.course-cube').forEach(course => {
+                course.addEventListener('click', function() {
+                    const title = this.querySelector('.course-title').textContent;
+                    const level = this.getAttribute('data-level');
+                    alert(`Soon...`);
+                });
+            });
+        });
+        $(document).ready(function() {
+        $('.navbar-nav a[href^="#"]').on('click', function(e) {
+            e.preventDefault();
+            const hash = this.hash;
+            const navbarHeight = $('.navbar').outerHeight();
+            
+            $('html, body').animate({
+                scrollTop: $(hash).offset().top - navbarHeight
+            }, 800, 'swing', function() {
+                window.location.hash = hash;
+            });
+    
+            $('.navbar-collapse').collapse('hide');
+        });
+    
+        if(window.location.hash) {
+            const hash = window.location.hash;
+            const navbarHeight = $('.navbar').outerHeight();
+            
+            $('html, body').animate({
+                scrollTop: $(hash).offset().top - navbarHeight
+            }, 800);
+        }
+    });
+    </script>
+
+</body>
+</html>
